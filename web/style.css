@@ -96,9 +96,13 @@ button[aria-pressed="true"] { border-color: var(--ink); background: #343a4d; }
 .turns .pair button { width: 40px; padding: 0; font-size: 19px; }
 
 @media (max-width: 720px) {
-  header { top: 12px; left: 14px; }
-  h1 { font-size: 26px; }
-  nav { top: 92px; left: 14px; right: auto; }
+  /* Buttons on top, title centred below them, the rest is for the puzzle. */
+  nav { top: 10px; left: 0; right: 0; justify-content: center; gap: 6px; }
+  nav button { padding: 0 11px; }
+  header { top: 54px; left: 0; right: 0; text-align: center; }
+  header p { margin: 0; font-size: 13px; }
+  .tagline { display: none; }
+  h1 { margin: 0 auto; font-size: 26px; }
   .dock { padding: 0 10px 12px; }
   .row { gap: 10px; }
   .turns, .game { gap: 5px; }
@@ -107,8 +111,8 @@ button[aria-pressed="true"] { border-color: var(--ink); background: #343a4d; }
   .turns b { width: 20px; }
   #centre { padding: 0 9px; }
   #hint { font-size: 13px; }
-  /* Between the puzzle and the controls. */
-  #win { top: auto; right: 14px; bottom: 215px; width: auto; left: 14px; padding: 14px; }
+  /* Over the controls, which are not needed until it closes. */
+  #win { z-index: 1; top: auto; right: 10px; bottom: 10px; left: 10px; width: auto; padding: 26px 14px; }
   #win p { margin-bottom: 10px; }
 }
 

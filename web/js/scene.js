@@ -99,6 +99,8 @@ export class Scene {
     this.composer.addPass(new OutputPass());
 
     addEventListener('resize', () => this.resize());
+    // The help text changes the height of the controls.
+    new ResizeObserver(() => this.resize()).observe(document.querySelector('.dock'));
     this.resize();
     this.last = performance.now();
     this.renderer.setAnimationLoop((now) => this.frame(now));
@@ -167,11 +169,13 @@ export class Scene {
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
     this.camera.aspect = w / h;
-    // Centre the tesseract in the space above the controls, and keep the whole
-    // net in view on narrow windows.
+    // Centre the tesseract in the free space, with the whole net in view.
     const dock = document.querySelector('.dock').offsetHeight;
-    this.camera.setViewOffset(w, h, 0, dock / 2, w, h);
-    this.camera.zoom = Math.min(1.02 * (1 - dock / h), (w / h) / 1.05);
+    // On a phone the title is above the puzzle, elsewhere it is beside it.
+    const narrow = matchMedia('(max-width: 720px)').matches;
+    const top = narrow ? document.querySelector('header').getBoundingClientRect().bottom : 0;
+    this.camera.setViewOffset(w, h, 0, (dock - top) / 2, w, h);
+    this.camera.zoom = Math.min(1.02 * (1 - (dock + top) / h), (w / h) / 1.05);
     this.camera.updateProjectionMatrix();
   }
 
