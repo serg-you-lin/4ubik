@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4ubik - a 4D Rubik's cube</title>
+  <meta name="description" content="A Rubik's cube in four dimensions: 8 cells, 216 stickers, 48 moves. Play it in the browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="4ubik - a 4D Rubik's cube">
+  <meta property="og:description" content="8 cells, 216 stickers, 48 moves. Play it in the browser.">
+  <meta property="og:url" content="https://serg-you-lin.github.io/4ubik/">
+  <meta property="og:image" content="https://serg-you-lin.github.io/4ubik/preview.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main><canvas id="stage" aria-label="4ubik, a 4D Rubik's cube, 3D view"></canvas></main>
+
+  <header>
+    <h1>4ubik</h1>
+    <p>A 4D Rubik's cube</p>
+    <p><span id="state">Solved</span>, <span id="moves">0 moves</span></p>
+  </header>
+
+  <nav aria-label="View">
+    <div class="pair">
+      <button type="button" id="net">Net</button>
+      <button type="button" id="hypercube">Hypercube</button>
+    </div>
+    <button type="button" id="drift">4D drift</button>
+    <button type="button" id="reset-view">Reset view</button>
+  </nav>
+
+  <section class="dock" aria-label="Controls">
+    <p id="hint"></p>
+    <div class="row">
+      <div id="cells" role="group" aria-label="Cell"></div>
+      <div class="turns" role="group" aria-label="Turn the selected cell">
+        <span id="selected">Up</span>
+        <div class="pair"><button type="button" data-turn="X'" aria-label="X counterclockwise">↺</button><b>X</b><button type="button" data-turn="X" aria-label="X clockwise">↻</button></div>
+        <div class="pair"><button type="button" data-turn="Y'" aria-label="Y counterclockwise">↺</button><b>Y</b><button type="button" data-turn="Y" aria-label="Y clockwise">↻</button></div>
+        <div class="pair"><button type="button" data-turn="Z'" aria-label="Z counterclockwise">↺</button><b>Z</b><button type="button" data-turn="Z" aria-label="Z clockwise">↻</button></div>
+        <button type="button" id="centre">Centre</button>
+      </div>
+      <div class="game">
+        <div class="pair">
+          <button type="button" id="scramble">Scramble</button>
+          <select id="depth" aria-label="Scramble moves"><option>2</option><option>5</option><option selected>20</option><option>60</option></select>
+        </div>
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="rewind">Rewind</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
