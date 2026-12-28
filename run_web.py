@@ -30,11 +30,18 @@ class Server(ThreadingHTTPServer):
     """The default queue of 5 refuses connections when a page loads many modules."""
 
     request_queue_size = 128
+    # On Windows, reuse would let two servers share a port and the old one answer.
+    allow_reuse_address = False
 
 
 def make_server(port: int = PORT) -> Server:
     """Return a server for the web folder, reachable only from this machine."""
-    return Server(("127.0.0.1", port), partial(Handler, directory=str(WEB_DIR)))
+    handler = partial(Handler, directory=str(WEB_DIR))
+    try:
+        return Server(("127.0.0.1", port), handler)
+    except OSError:
+        # The port is taken, often by a copy still running: use any free one.
+        return Server(("127.0.0.1", 0), handler)
 
 
 if __name__ == "__main__":
