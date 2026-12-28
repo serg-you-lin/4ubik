@@ -11,9 +11,11 @@
   <meta property="og:url" content="https://serg-you-lin.github.io/4ubik/">
   <meta property="og:image" content="https://serg-you-lin.github.io/4ubik/preview.jpg">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/xeerpe/animations.css">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
-    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/",
+      "xeerpe": "./vendor/xeerpe/xeerpe.js" } }
   </script>
   <script type="module" src="js/app.js"></script>
 </head>
@@ -34,6 +36,13 @@
     <button type="button" id="drift">4D drift</button>
     <button type="button" id="reset-view">Reset view</button>
   </nav>
+
+  <section id="win" role="status" hidden>
+    <h2>Solved!</h2>
+    <p id="win-text"></p>
+    <button type="button" id="win-again">Scramble again</button>
+    <button type="button" id="win-close">Close</button>
+  </section>
 
   <section class="dock" aria-label="Controls">
     <p id="hint"></p>

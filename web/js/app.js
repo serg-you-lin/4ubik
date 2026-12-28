@@ -2,6 +2,7 @@
 import { CELLS, CELL_INDEX, Tesseract, inverse, parseMove, randomMoves } from './engine.js';
 import { IDENTITY, moveInLayout, straighten } from './geometry4d.js';
 import { Scene } from './scene.js';
+import { paintTitle, paintWin } from './skin.js';
 
 const STORAGE_KEY = '4ubik';
 const $ = (id) => document.getElementById(id);
@@ -85,6 +86,7 @@ function rewind() {
 }
 
 function scramble() {
+  $('win').hidden = true;
   const moves = randomMoves(Number($('depth').value));
   history.push(...moves);
   scrambled = history.length;
@@ -109,10 +111,24 @@ function resetView() {
   refresh();
 }
 
+function showWin(count) {
+  $('win-text').textContent = `Four dimensions, ${count} ${count === 1 ? 'move' : 'moves'}.`;
+  $('win').hidden = false;
+  // The next game starts from here.
+  history = [];
+  scrambled = 0;
+  refresh();
+}
+
 let wasSolved = cube.isSolved();
 scene.onCommit = () => {
   const solved = cube.isSolved();
-  if (solved && !wasSolved && !scene.queue.length) scene.celebrate();
+  if (solved && !wasSolved && !scene.queue.length) {
+    scene.celebrate();
+    const own = history.length - scrambled;
+    // Undo and rewind also end solved, but they are not a win.
+    if (scrambled && own > 0) showWin(own);
+  }
   wasSolved = solved;
   $('state').textContent = solved ? 'Solved' : 'Unsolved';
 };
@@ -144,6 +160,8 @@ document.querySelectorAll('[data-turn]').forEach((button) => {
   button.addEventListener('blur', clear);
 });
 
+$('win-again').addEventListener('click', scramble);
+$('win-close').addEventListener('click', () => { $('win').hidden = true; });
 $('undo').addEventListener('click', undo);
 $('rewind').addEventListener('click', rewind);
 $('scramble').addEventListener('click', scramble);
@@ -215,6 +233,8 @@ stage.addEventListener('dblclick', (event) => {
 });
 stage.addEventListener('contextmenu', (event) => event.preventDefault());
 
+paintTitle(document.querySelector('h1'));
+paintWin($('win'), scene.calm);
 select(0);
 refresh();
 

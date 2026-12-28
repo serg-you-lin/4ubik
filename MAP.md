@@ -42,3 +42,8 @@ trademark note in the README stays.
 **D9 - The repo holds the game at the root and the old scripts in `experiments/`.** ✅
 The scripts import each other by name, so they moved together. Virtual
 environment, trained models, logs and `.blend` files stay out.
+
+**D10 - xeerpe paints the title and the winning screen, nothing else.** ✅
+It is the library meant in D2, misspelt there. It makes CSS backgrounds, so it
+cannot draw the puzzle, which is WebGL, and its flat stars would not follow the
+camera. Copied at 1.1.4 like Three.js, so an update cannot break the page.

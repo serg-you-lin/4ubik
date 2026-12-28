@@ -50,6 +50,7 @@ node --test web/tests/tesseract.test.mjs
 | `web/js/geometry4d.js` | folding, 4D rotation, projection |
 | `web/js/scene.js` | Three.js drawing and transitions |
 | `web/js/stars.js` | star map in the background |
+| `web/js/skin.js` | title and winning screen, painted with xeerpe |
 | `web/js/app.js` | buttons, keyboard, history |
 | `experiments/` | where it started: the 3D cube in matplotlib (`main.py`) and PPO training on it; run the scripts from that folder |
 
@@ -61,4 +62,6 @@ owner; this project is not affiliated with it or endorsed by it.
 
 ## Licence
 
-MIT, see `LICENSE`. Three.js, in `web/vendor/three`, is MIT too.
+MIT, see `LICENSE`. Three.js, in `web/vendor/three`, is MIT too, and so is
+[xeerpe](https://github.com/nicolacentonze/xeerpe) by Nicola Centonze, in
+`web/vendor/xeerpe`, which paints the title and the winning screen.

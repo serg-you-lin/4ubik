@@ -23,7 +23,7 @@ main { position: fixed; inset: 0; }
 #stage:active { cursor: grabbing; }
 
 header { position: fixed; top: 20px; left: 24px; pointer-events: none; }
-h1 { margin: 0; font-size: 22px; font-weight: 600; }
+h1 { width: fit-content; margin: 0; font-size: 34px; font-weight: 700; line-height: 1.1; text-shadow: none; }
 header p { margin: 2px 0 0; color: var(--quiet); font-variant-numeric: tabular-nums; }
 
 nav { position: fixed; top: 20px; right: 24px; display: flex; gap: 8px; }
@@ -51,6 +51,22 @@ button[aria-pressed="true"] { border-color: var(--ink); background: #343a4d; }
 .pair > * + * { margin-left: -1px; }
 .pair > :first-child { border-radius: 8px 0 0 8px; }
 .pair > :last-child { border-radius: 0 8px 8px 0; }
+
+#win {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  width: min(320px, calc(100% - 28px));
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+  transition: opacity 500ms, scale 700ms cubic-bezier(0.2, 1.6, 0.4, 1), display 500ms allow-discrete;
+}
+#win[hidden] { display: none; opacity: 0; scale: 0.7; }
+@starting-style { #win:not([hidden]) { opacity: 0; scale: 0.7; } }
+#win h2 { margin: 0; font-size: 34px; line-height: 1.1; }
+#win p { margin: 6px 0 16px; font-size: 17px; }
 
 .dock { position: fixed; inset: auto 0 0; padding: 0 24px 20px; pointer-events: none; }
 .dock button, .dock select { pointer-events: auto; }
@@ -81,8 +97,8 @@ button[aria-pressed="true"] { border-color: var(--ink); background: #343a4d; }
 
 @media (max-width: 720px) {
   header { top: 12px; left: 14px; }
-  h1 { font-size: 17px; }
-  nav { top: 68px; left: 14px; right: auto; }
+  h1 { font-size: 26px; }
+  nav { top: 92px; left: 14px; right: auto; }
   .dock { padding: 0 10px 12px; }
   .row { gap: 10px; }
   .turns, .game { gap: 5px; }
@@ -91,8 +107,11 @@ button[aria-pressed="true"] { border-color: var(--ink); background: #343a4d; }
   .turns b { width: 20px; }
   #centre { padding: 0 9px; }
   #hint { font-size: 13px; }
+  /* Between the puzzle and the controls. */
+  #win { top: auto; right: 14px; bottom: 215px; width: auto; left: 14px; padding: 14px; }
+  #win p { margin-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button, select { transition: none; }
+  button, select, #win { transition: none; }
 }
